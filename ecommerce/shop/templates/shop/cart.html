@@ -1,0 +1,68 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        
+        <div class="col-lg-8">
+            <h2 class="fw-bold mb-4 text-uppercase letter-spacing-2">Your Shopping Bag</h2>
+            <hr>
+            
+            {% for item in items %}
+            <div class="row mb-4 align-items-center">
+                <div class="col-3 col-md-2">
+                    <img src="{{ item.image }}" class="img-fluid shadow-sm" alt="{{ item.name }}">
+                </div>
+                <div class="col-6 col-md-7">
+                    <p class="text-muted small mb-1 text-uppercase">{{ item.category }}</p>
+                    <h5 class="fw-bold mb-0">{{ item.name }}</h5>
+                    <small class="text-secondary">Size: Unique</small>
+                </div>
+                <div class="col-3 col-md-3 text-end">
+                    <p class="fw-bold fs-5">${{ item.price }}</p>
+                </div>
+            </div>
+            <hr class="opacity-10">
+            {% endfor %}
+            
+            <a href="{% url 'home' %}" class="btn btn-link text-dark text-decoration-none p-0 mt-3">
+                ← Continue Shopping
+            </a>
+        </div>
+
+        <!-- RIGHT SIDE: Order Summary -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4 bg-white" style="border-radius: 0;">
+                <h4 class="fw-bold mb-4">SUMMARY</h4>
+                
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="text-muted">Subtotal</span>
+                    <span>${{ total }}</span>
+                </div>
+                
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="text-muted">Shipping</span>
+                    <span class="text-success">Complimentary</span>
+                </div>
+                
+                <hr>
+                
+                <div class="d-flex justify-content-between mb-4">
+                    <span class="fw-bold fs-5">TOTAL</span>
+                    <span class="fw-bold fs-5">${{ total }}</span>
+                </div>
+                
+                <div class="d-grid">
+                    <a href="{% url 'checkout' %}" class="btn btn-dark py-3 fw-bold rounded-0">
+                        PROCEED TO CHECKOUT
+                    </a>
+                </div>
+                
+                <div class="mt-4 text-center">
+                    <small class="text-muted">Secure Payment & Carbon Neutral Delivery</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

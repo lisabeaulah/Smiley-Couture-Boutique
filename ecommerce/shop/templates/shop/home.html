@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero-section text-center">
+    <div>
+        <h1 class="display-2 fw-bold">NEW ARRIVALS</h1>
+        <p class="fs-5">Minimalism meets Luxury.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        {% for p in products %}
+        <div class="col-md-3">
+            <div class="card product-card h-100">
+                <img src="{{ p.image }}" class="card-img-top" style="height:350px; object-fit:cover;">
+                <div class="card-body text-center">
+                    <p class="text-muted small mb-1">{{ p.category }}</p>
+                    <h6 class="fw-bold">{{ p.name }}</h6>
+                    <p class="fw-light">${{ p.price }}</p>
+                    <a href="{% url 'detail' p.id %}" class="btn btn-dark btn-sm w-100">VIEW PIECE</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

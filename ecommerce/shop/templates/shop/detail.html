@@ -1,0 +1,19 @@
+
+
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <h2 class="fw-bold mb-4">SHIPPING</h2>
+            <form action="{% url 'success' %}" method="POST">
+                {% csrf_token %}
+                <input type="text" class="form-control mb-3 rounded-0" placeholder="Full Name" required>
+                <input type="text" class="form-control mb-3 rounded-0" placeholder="Address" required>
+                <button type="submit" class="btn btn-dark w-100">PLACE ORDER</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
